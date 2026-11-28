@@ -3,6 +3,7 @@
 	import FireTitle from '$lib/FireTitle.svelte';
 	import BarChart from '$lib/BarChart.svelte';
 	import DataTable from '$lib/DataTable.svelte';
+	import { workPath } from '$lib/paths.js';
 	import { formatValue, longDate } from '$lib/format.js';
 
 	let { data } = $props();
@@ -36,7 +37,7 @@
 	The most statistically distinctive fiction, ranked by <strong>excess</strong>: for each work, the sum of every
 	metric's z-score beyond ±2. Shorter works are excluded.
 </p>
-<DataTable rows={data.weirdest_works} columns={weirdestColumns} link={(row) => `/works/${row.work_id}`} />
+<DataTable rows={data.weirdest_works} columns={weirdestColumns} link={workPath} />
 
 <h2>Vocabulary Overlap</h2>
 <p>

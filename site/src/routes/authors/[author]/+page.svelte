@@ -3,6 +3,7 @@
 	import FireTitle from '$lib/FireTitle.svelte';
 	import BarChart from '$lib/BarChart.svelte';
 	import DataTable from '$lib/DataTable.svelte';
+	import { workPath } from '$lib/paths.js';
 	import Definitions from '$lib/Definitions.svelte';
 	import { formatValue } from '$lib/format.js';
 
@@ -44,4 +45,4 @@
 <BarChart rows={data.function_words} label="word" value="zscore" labelTitle="Word" measure="z-score" title="Function-word Loves/Hates" />
 
 <h2>Works</h2>
-<DataTable rows={data.works} columns={workColumns} pageSize={0} link={(row) => `/works/${row.work_id}`} />
+<DataTable rows={data.works} columns={workColumns} pageSize={0} link={workPath} />

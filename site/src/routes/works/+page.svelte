@@ -2,6 +2,7 @@
 	// Works list with author, genre, title, and flag filters.
 	import FireTitle from '$lib/FireTitle.svelte';
 	import DataTable from '$lib/DataTable.svelte';
+	import { workPath } from '$lib/paths.js';
 	import Dropdown from '$lib/Dropdown.svelte';
 	import { formatValue } from '$lib/format.js';
 
@@ -102,7 +103,7 @@
 	{/each}
 </div>
 
-<DataTable rows={shown} {columns} link={(row) => `/works/${row.work_id}`} />
+<DataTable rows={shown} {columns} link={workPath} />
 
 <style>
 	.flag-filters {
