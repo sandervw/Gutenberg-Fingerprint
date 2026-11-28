@@ -1,8 +1,8 @@
 // One black-box test per use case in docs/use-cases/site.md.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-const workPage = "/works/10662";
-const authorPage = "/authors/Bond, Nelson S.";
+const workPage = "/works/14833-varney-the-vampyre";
+const authorPage = "/authors/garrett-randall";
 
 /** Open a path and wait for its main heading. */
 async function openPage(page: Page, path: string): Promise<void> {
@@ -209,6 +209,12 @@ test("UC-14 robots.txt and sitemap.xml serve crawlers", async ({ request }) => {
   for (const path of ["/", "/works/", "/authors/"]) {
     expect(sitemap).toContain(`<loc>https://gufime.com${path}</loc>`);
   }
-  expect(sitemap.match(/<loc>https:\/\/gufime\.com\/works\/[^<]+<\/loc>/g)?.length ?? 0).toBeGreaterThan(1000);
-  expect(sitemap.match(/<loc>https:\/\/gufime\.com\/authors\/[^<]+<\/loc>/g)?.length ?? 0).toBeGreaterThan(500);
+  const works = sitemap.match(/<loc>https:\/\/gufime\.com\/works\/[^<]+<\/loc>/g) ?? [];
+  const authors = sitemap.match(/<loc>https:\/\/gufime\.com\/authors\/[^<]+<\/loc>/g) ?? [];
+  expect(works.length).toBeGreaterThan(1000);
+  expect(authors.length).toBeGreaterThan(500);
+  const slug = /^<loc>https:\/\/gufime\.com\/(works|authors)\/[a-z0-9]+(-[a-z0-9]+)*<\/loc>$/;
+  expect([...works, ...authors].filter((loc) => !slug.test(loc))).toEqual([]);
+  expect(works).toContain("<loc>https://gufime.com/works/14833-varney-the-vampyre</loc>");
+  expect(authors).toContain("<loc>https://gufime.com/authors/garrett-randall</loc>");
 });
