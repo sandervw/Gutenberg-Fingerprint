@@ -34,4 +34,4 @@
 
 **UC-13 Phone and themes.** At phone width every page reads without sideways scrolling. The Reader can switch between light and dark themes, and text stays readable in both.
 
-**UC-14 Crawlers.** A crawler fetches `/robots.txt` as plain text; it allows all agents and names the sitemap. `/sitemap.xml` is XML listing the home page, `/works/`, `/authors/`, and every work and author page.
+**UC-14 Crawlers.** A crawler fetches `/robots.txt` as plain text; it allows all agents and names the sitemap. `/sitemap.xml` is XML listing the home page, `/works/`, `/authors/`, and every work and author page. Those addresses read as lowercase words joined by hyphens: `/works/14833-varney-the-vampyre`, `/authors/garrett-randall`.

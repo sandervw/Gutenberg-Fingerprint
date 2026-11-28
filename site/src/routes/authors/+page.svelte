@@ -2,6 +2,7 @@
 	// Searchable authors list.
 	import FireTitle from '$lib/FireTitle.svelte';
 	import DataTable from '$lib/DataTable.svelte';
+	import { authorPath } from '$lib/paths.js';
 
 	let { data } = $props();
 	let query = $state('');
@@ -22,4 +23,4 @@
 <FireTitle text="Authors" />
 <p>Authors with at least one measured work.</p>
 <input class="control" type="text" aria-label="Search" placeholder="Search" bind:value={query} />
-<DataTable rows={matching} {columns} link={(row) => `/authors/${encodeURIComponent(row.name)}`} />
+<DataTable rows={matching} {columns} link={(row) => authorPath(row.name)} />

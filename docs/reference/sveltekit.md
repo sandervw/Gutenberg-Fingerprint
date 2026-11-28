@@ -9,7 +9,7 @@
 
 ## Prerender
 
-- `export const prerender = true` in `src/routes/+layout.js`. `adapter-static` writes `works/<id>.html`; Pages serves it at `/works/<id>`.
+- `export const prerender = true` in `src/routes/+layout.js`. `adapter-static` writes `works/<slug>.html`; Pages serves it at `/works/<slug>`.
 - `entries()` in each `[param]/+page.server.js` lists the pages; `prerender.crawl` is off.
 - `kit.version.name` is fixed (`GUFIME_SITE_VERSION`, default `1`).
 - `fallback: '404.html'`: unknown paths return 404.

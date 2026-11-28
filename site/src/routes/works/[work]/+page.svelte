@@ -4,6 +4,7 @@
 	import BarChart from '$lib/BarChart.svelte';
 	import Definitions from '$lib/Definitions.svelte';
 	import { formatValue } from '$lib/format.js';
+	import { authorPath } from '$lib/paths.js';
 
 	let { data } = $props();
 	const work = $derived(data.work);
@@ -13,7 +14,7 @@
 
 <FireTitle text={work.title} href={work.work_link} />
 <!-- One line: the byline text must not contain line breaks. -->
-<p>By <a class="value" href="/authors/{encodeURIComponent(work.author)}">{work.author}</a> - <span class="value">{work.genre}</span> <span class="value">{work.prose_type}</span>, <span class="value">{formatValue(work.word_count, 'wholeNumber')}</span> words.</p>
+<p>By <a class="value" href={authorPath(work.author)}>{work.author}</a> - <span class="value">{work.genre}</span> <span class="value">{work.prose_type}</span>, <span class="value">{formatValue(work.word_count, 'wholeNumber')}</span> words.</p>
 
 <h2>Departure from the Author's Norm*</h2>
 <p>This work's z-score minus the author's average.</p>
