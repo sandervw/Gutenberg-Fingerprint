@@ -214,7 +214,7 @@ test("UC-14 robots.txt and sitemap.xml serve crawlers", async ({ request }) => {
   expect(works.length).toBeGreaterThan(1000);
   expect(authors.length).toBeGreaterThan(500);
   const slug = /^<loc>https:\/\/gufime\.com\/(works|authors)\/[a-z0-9]+(-[a-z0-9]+)*<\/loc>$/;
-  expect([...works, ...authors].filter((loc) => !slug.test(loc))).toEqual([]);
+  expect([...works, ...authors].filter((location) => !slug.test(location))).toEqual([]);
   expect(works).toContain("<loc>https://gufime.com/works/14833-varney-the-vampyre</loc>");
   expect(authors).toContain("<loc>https://gufime.com/authors/garrett-randall</loc>");
 });
