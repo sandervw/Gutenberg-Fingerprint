@@ -19,6 +19,7 @@
 
 - Fonts and textures live in `src/assets/`; `site.css` refers to them by relative `url()`. Vite fingerprints them into `_app/immutable/assets/`.
 - `static/_headers` gives `/_app/immutable/*` a one-year `immutable` cache.
+- `static/_headers` also sends every page `X-Frame-Options`, a `Permissions-Policy`, and a CSP without `script-src`. A `script-src` would block the inline scripts Cloudflare injects.
 - `src/hooks.server.js` passes `resolve(event, { preload })` to add font preloads, except italics, to the default JS and CSS ones. It runs during prerender.
 - `kit.inlineStyleThreshold` inlines stylesheets under the limit into each page's `<style>` and rewrites asset URLs relative to the page.
 - `static/fix-tprotocol-service-worker.js` unregisters the service worker registered at that path.

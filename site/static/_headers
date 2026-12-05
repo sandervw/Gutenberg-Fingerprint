@@ -1,3 +1,10 @@
 # Cloudflare Pages response headers. Fingerprinted build files never change.
 /_app/immutable/*
   Cache-Control: public, max-age=31536000, immutable
+
+# No script-src: Cloudflare injects inline scripts a static site cannot nonce.
+# Pages adds nosniff and Referrer-Policy; the zone adds HSTS.
+/*
+  Content-Security-Policy: object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
