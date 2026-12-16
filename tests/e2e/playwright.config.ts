@@ -4,6 +4,8 @@ import { defineConfig, devices } from "@playwright/test";
 /** One desktop project against BASE_URL, else gufime.com. */
 export default defineConfig({
   testDir: ".",
+  // The 90-second limit is the CEO's; make tests faster instead.
+  globalTimeout: 90_000,
   timeout: 20_000,
   expect: { timeout: 5_000 },
   retries: 0,

@@ -9,7 +9,7 @@ Actor: **Reader**, an anonymous visitor. The site has no accounts.
 | Home | [site.md](site.md) | UC-01 to UC-03 |
 | Works | [site.md](site.md) | UC-04 to UC-07 |
 | Authors | [site.md](site.md) | UC-08 to UC-10 |
-| Navigation and appearance | [site.md](site.md) | UC-11 to UC-13 |
+| Navigation and appearance | [site.md](site.md) | UC-11 to UC-14 |
 
 ## Not covered
 
