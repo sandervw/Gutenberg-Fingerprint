@@ -109,4 +109,4 @@ Pipeline steps also run locally against DuckDB: `uv run python -m python.workflo
 
 ## How it's built
 
-Agent-built through pull requests. A CTO agent (Claude Code) plans, builds, reviews, and merges; `CLAUDE.md` is its manual and the `handoff` skill its running notes. Every code PR passes simplicity and architecture reviewers, plus a security reviewer for sensitive paths, and a hook blocks merging until they pass on the latest commit. CI runs the simple-code checks, `dbt parse` on both targets, and a Dagster definitions check.
+Agent-built through pull requests. A CTO agent (Claude Code) plans, builds, reviews, and merges; `CLAUDE.md` is its manual and the `handoff` skill its running notes. Every code PR passes simplicity and architecture reviewers, plus a security reviewer for sensitive paths, each once per PR, and a hook blocks merging until they pass. CI runs the simple-code checks, `dbt parse` on both targets, and a Dagster definitions check.

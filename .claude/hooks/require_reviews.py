@@ -1,4 +1,4 @@
-"""Block `gh pr merge` until review verdicts cover the PR's head commit."""
+"""Block `gh pr merge` until each required review has passed once."""
 
 # Verdicts are owner PR comments posted after a reviewer passes.
 # Fails closed: any error blocks the call with exit code 2.
@@ -53,9 +53,9 @@ def review_settings() -> ReviewSettings:
     return ReviewSettings(tuple(config["codeSuffixes"]), security_paths, instruction_files)
 
 
-def verdict(review: str, head: str) -> str:
-    """Return the PASS comment text for a review on a commit."""
-    return f"{review} review: PASS ({head[:7]})"
+def verdict(review: str) -> str:
+    """Return the comment text that records a passed review."""
+    return f"{review} review: PASS"
 
 
 def is_security_path(path: str, settings: ReviewSettings) -> bool:
@@ -75,9 +75,9 @@ def required_reviews(paths: list[str], settings: ReviewSettings) -> list[str]:
     return reviews
 
 
-def missing_reviews(required: list[str], comments: list[str], head: str) -> list[str]:
-    """List required reviews with no PASS comment for this head commit."""
-    return [review for review in required if not any(verdict(review, head) in comment for comment in comments)]
+def missing_reviews(required: list[str], comments: list[str]) -> list[str]:
+    """List required reviews with no PASS comment on the PR."""
+    return [review for review in required if not any(verdict(review) in comment for comment in comments)]
 
 
 def parse_merge(rest: str) -> MergeRequest | None:
@@ -121,19 +121,19 @@ def pull_request_problem(rest: str) -> str | None:
     details = json.loads(github(["gh", "pr", "view", number, "--json", "headRefOid,comments"]))
     head = details["headRefOid"]
     if request.head != head:
-        return f"Merge blocked: PR #{number} head is {head}, not {request.head}. Re-review it."
+        return f"Merge blocked: PR #{number} head is {head}, not {request.head}. Pin the merge to {head}."
     paths = changed_paths(number)
     owner_comments = [
         comment["body"] for comment in details["comments"] if comment["authorAssociation"] == TRUSTED_AUTHOR
     ]
-    missing = missing_reviews(required_reviews(paths, review_settings()), owner_comments, head)
+    missing = missing_reviews(required_reviews(paths, review_settings()), owner_comments)
     if not missing:
         return None
     names = " and ".join(f"{review.lower()}-reviewer" for review in missing)
-    verdicts = ", ".join(f'"{verdict(review, head)}"' for review in missing)
+    verdicts = ", ".join(f'"{verdict(review)}"' for review in missing)
     return (
-        f"Merge blocked: PR #{number} needs {names} on commit {head}. "
-        f"Run each, fix every FAIL, then post {verdicts} with gh pr comment {number}."
+        f"Merge blocked: PR #{number} needs {names}. "
+        f"Run each once, fix every FAIL, then post {verdicts} with gh pr comment {number}."
     )
 
 

@@ -30,7 +30,8 @@ Current state and next work. Rewrite when stale; never log history.
 
 ## Gotchas
 
-- `gh pr merge` is blocked by `.claude/hooks/require_reviews.py` until the review PASS comments name the head commit. Re-review after every push. Pass PR bodies with `--body-file`.
+- `gh pr merge` is blocked by `.claude/hooks/require_reviews.py` until each required review has a PASS comment on the PR. Pass PR bodies with `--body-file`.
+- `.claude/hooks/trim_docs.py` blocks the first commit of any changed Markdown; reread the named docs, then commit again.
 - A PR body's `Fixes #a, #b` closes only the first; write `Fixes` before each number.
 - `.claude/hooks/guard_push.py` allows only `git push -u origin claude/<branch>`, one branch, no other options.
 - Auto-merge is off: `gh pr checks N --watch`, then `gh pr merge N --merge --match-head-commit <full sha>` as a standalone command.

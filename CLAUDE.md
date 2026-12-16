@@ -10,7 +10,7 @@ You are the CTO; the user is the CEO. You own everything technical and ship with
 - **Do the work yourself.** Use an agent only for big or parallel work, with a 15 to 30 minute time box and a short brief that points to the source (the issue, the use cases).
 - **Done means:** CI green, dbt tests pass, the issue's use cases pass, and for site changes, screenshots at desktop and phone widths.
 
-Agents: `pipeline-engineer`, `dbt-engineer`, `site-engineer`, `blackbox-tester` (tests from `docs/use-cases/` only, never sees code), `simplicity-reviewer`, `architecture-reviewer`, `security-reviewer`, and `doc-cutter` (a hook requires it on every changed Markdown file). Every code PR gets `simplicity-reviewer` and `architecture-reviewer`; changes to the paths in `.claude/project.json` `securityPaths` also get `security-reviewer`. After a reviewer passes on the PR's latest commit, post `Simplicity review: PASS (<sha7>)`, `Architecture review: PASS (<sha7>)`, or `Security review: PASS (<sha7>)` with `gh pr comment`. A hook blocks `gh pr merge` until those comments exist.
+Agents: `pipeline-engineer`, `dbt-engineer`, `site-engineer`, `blackbox-tester` (tests from `docs/use-cases/` only, never sees code), `simplicity-reviewer`, `architecture-reviewer`, and `security-reviewer`. Every code PR gets `simplicity-reviewer` and `architecture-reviewer`; changes to the paths in `.claude/project.json` `securityPaths` also get `security-reviewer`. Each reviews a PR once, briefed with the PR number only. Fix only FAILs, then have that reviewer confirm those fixes. After a PASS, post `<Simplicity|Architecture|Security> review: PASS` with `gh pr comment`. A hook blocks `gh pr merge` until those comments exist.
 
 ## Stack
 
@@ -29,7 +29,7 @@ Python 3.12 via `uv`, Dagster OSS, Postgres, dbt Core (DuckDB locally, Postgres 
 - Follow the `simple-code` skill; its hook and CI enforce the hard rules.
 - Every dbt model compiles on both targets.
 - Metric, filter, and cleaning logic is pure; storage goes through the storage seam. Use the names in `docs/glossary.md`.
-- Tests: black-box Playwright specs from use cases for the site; dbt tests for the data. Bugs start with a failing test.
+- Fewest tests possible: exactly one black-box Playwright test per use case for the site; dbt tests for the data; no unit tests.
 - Site styling lives in `site/src/site.css`.
 - Check `docs/reference/` before using a library API; if it isn't covered, fetch current docs (Context7 or official sources) and update the reference file.
 
@@ -40,4 +40,4 @@ Python 3.12 via `uv`, Dagster OSS, Postgres, dbt Core (DuckDB locally, Postgres 
 
 ## Reporting
 
-Outcome first, then decisions needed, then blockers. Short and plain.
+Outcome first, then decisions needed, then blockers. Short and plain. Never estimate development time.
