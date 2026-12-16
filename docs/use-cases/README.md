@@ -1,6 +1,6 @@
 # Use cases
 
-Black-box test script for gufime.com. A tester needs only a browser and this folder. Every use case is written from the reader's side: what they do, and what they see. UC IDs are stable; never renumber them.
+Black-box test script for gufime.com. A tester needs only a browser and this folder. Every use case is written from the reader's side: what they do, and what they see. UC IDs are stable; never renumber them. Add a use case only for a goal no existing one covers; another device, input, setting, or failure is a step in that goal's use case.
 
 Actor: **Reader**, an anonymous visitor. The site has no accounts.
 
